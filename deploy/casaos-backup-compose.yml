@@ -22,7 +22,7 @@ x-logging: &logging
 
 services:
   backup:                                       # restic; idles, and runs restic-job.sh steps via docker exec
-    image: restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
+    image: restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
     container_name: notesapp-backup
     entrypoint: ["/bin/sh", "/backup/restic-job.sh"]
     command: ["idle"]
@@ -61,7 +61,7 @@ services:
     restart: unless-stopped
 
   backup-scheduler:                             # runs nightly.sh daily: stops notesapp around the snapshot
-    image: docker:29.9.2-cli@sha256:5e6baf67325a79f64ed3bed6863954d5e05d0f3d4e57cbdb14809346814bbfdb
+    image: docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25
     container_name: notesapp-backup-scheduler
     depends_on: [backup]
     entrypoint: ["/bin/sh", "/backup/scheduler.sh"]

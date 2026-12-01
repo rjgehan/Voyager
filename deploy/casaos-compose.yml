@@ -67,7 +67,7 @@ services:
     restart: unless-stopped
 
   watchtower:
-    image: nickfedor/watchtower:1.23.2@sha256:62fb91130ddb493f869cad7e198fa260dd16c5da293ed092cbd5d8781566f7a6
+    image: nickfedor/watchtower:1.24.2@sha256:2d4f5c528311959333d57ff4630e695aa4df297806d3a5ff213ce4964f22d813
     container_name: notesapp-watchtower
     environment:
       WATCHTOWER_LABEL_ENABLE: "true"           # only updates the notesapp container
