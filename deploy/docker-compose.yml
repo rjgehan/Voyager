@@ -90,7 +90,7 @@ services:
     restart: unless-stopped
 
   watchtower:
-    image: nickfedor/watchtower:1.23.2@sha256:62fb91130ddb493f869cad7e198fa260dd16c5da293ed092cbd5d8781566f7a6   # maintained fork; pinned by digest (it holds docker.sock)
+    image: nickfedor/watchtower:1.24.2@sha256:2d4f5c528311959333d57ff4630e695aa4df297806d3a5ff213ce4964f22d813   # maintained fork; pinned by digest (it holds docker.sock)
     environment:
       WATCHTOWER_LABEL_ENABLE: "true"           # only touches the 'notes' container
       WATCHTOWER_CLEANUP: "true"
@@ -112,7 +112,7 @@ services:
   # (MIT) with faster-whisper on the CPU; the model is downloaded into whisper-models on first start. Reachable only
   # from the app's network (no ports), and it stores no audio. No watchtower label: Dependabot proposes bumps.
   whisper:
-    image: onerahmet/openai-whisper-asr-webservice:v1.10.0@sha256:0616c3d5fc6924e9d59aa8a7a3a944fbe8f3a5d701e5fc1fa2ce5b933dfecb73
+    image: onerahmet/openai-whisper-asr-webservice:v2.0.0@sha256:f68b19f7a3e1ef156dd1a8ca8b4029f4614cd6a7bb8f199362bdf6dd5db99b03
     profiles: [transcription]
     environment:
       ASR_ENGINE: faster_whisper
@@ -129,7 +129,7 @@ services:
   # COMPOSE_PROFILES=backup (sidecar + scheduler) or backup-host-cron (sidecar only; host cron triggers it).
   # Neither has a watchtower label: Dependabot proposes their digest bumps, merged by hand.
   backup:                                       # restic; idles, and runs backup/restic-job.sh steps via docker exec
-    image: restic/restic:0.19.1@sha256:136600b6ff6843d61d355f7f71f460a166429f35de6fd11b568fece3c9a4d510
+    image: restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
     profiles: [backup, backup-host-cron]
     entrypoint: ["/bin/sh", "/backup/restic-job.sh"]
     command: ["idle"]                           # `docker compose run --rm backup restore ...` replaces it
@@ -156,7 +156,7 @@ services:
     restart: unless-stopped
 
   backup-scheduler:                             # runs backup/nightly.sh daily: stops notes around the snapshot
-    image: docker:29.9.2-cli@sha256:5e6baf67325a79f64ed3bed6863954d5e05d0f3d4e57cbdb14809346814bbfdb   # pinned by digest (it holds docker.sock)
+    image: docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25   # pinned by digest (it holds docker.sock)
     profiles: [backup]
     depends_on: [backup]
     entrypoint: ["/bin/sh", "/backup/scheduler.sh"]
